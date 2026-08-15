@@ -1,6 +1,6 @@
 # Date Invitation — for Wannisa
 
-A small interactive romantic invitation website, built specifically for **Wannisa Wutirak** (วรรณิษา วุฒิรักษ์).
+A small interactive romantic invitation website, built specifically for **Wannisa Wuthirak** (วรรนิษา วุฒิรักษ์).
 
 Not a generic Valentine's template — a tiny interactive story that ends with a date question: staggered playful intro → the question → a NO button that gently dodges → a confirmation moment → a warm YES success screen → picking a first-date idea together.
 
