@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Wannisa</title>
+
+<!-- Google Fonts: Inter (body) + Cormorant Garamond (romantic headings) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient background: gradient blobs + grain + floating hearts. Purely visual. -->
+  <div class="ambient" aria-hidden="true">
+    <div class="blob blob-a"></div>
+    <div class="blob blob-b"></div>
+    <div class="blob blob-c"></div>
+    <div class="grain"></div>
+    <div class="floating-hearts">
+      <span class="heart h1 fx-rose">&#9825;</span>
+      <span class="heart h2 fx-red">&#9829;</span>
+      <span class="heart h3 fx-peach">&#10022;</span>
+      <span class="heart h4 fx-blush">&#9825;</span>
+      <span class="heart h5 fx-rose">&#730;</span>
+      <span class="heart h6 fx-peach">&#9825;</span>
+      <span class="heart h7 fx-red">&#10022;</span>
+    </div>
+  </div>
+
+  <main class="app">
+
+    <!-- Screen 1: Intro + Question (interactive scene, not a card) -->
+    <section class="scene intro-scene" id="invitation-screen" aria-labelledby="main-question">
+
+      <p class="tag reveal" style="--delay:0ms">for wannisa &#9825;</p>
+
+      <div class="hero-text">
+        <p class="whisper reveal" style="--delay:150ms">hey you <span aria-hidden="true">&#128064;</span></p>
+        <p class="whisper reveal" style="--delay:400ms">yes, you.</p>
+        <p class="name-line reveal" style="--delay:650ms">Wannisa.</p>
+        <p class="whisper reveal" style="--delay:1000ms">I have something to ask you&hellip;</p>
+        <h1 class="question" id="main-question">
+          <span class="reveal" style="--delay:1350ms">Will you go on a date</span><br />
+          <span class="reveal accent-emphasis" style="--delay:1600ms">with me? <span class="heart-inline" aria-hidden="true">&#10084;&#65039;</span></span>
+        </h1>
+        <p class="whisper small reveal" style="--delay:1950ms">choose wisely <span aria-hidden="true">&#128064;</span></p>
+        <p class="thai-support reveal" style="--delay:1950ms" lang="th">&#3593;&#3633;&#3609;&#3617;&#3637;&#3588;&#3635;&#3606;&#3634;&#3617;&#3626;&#3635;&#3588;&#3633;&#3597;&#3617;&#3634;&#3585;&#3626;&#3635;&#3627;&#3619;&#3633;&#3610;&#3588;&#3640;&#3603;</p>
+      </div>
+
+      <div class="safe-area reveal" id="safe-area" style="--delay:2200ms">
+        <button type="button" class="btn btn-yes" id="yes-btn">
+          <span class="btn-label">YES, obviously</span> <span aria-hidden="true">&#10084;&#65039;</span>
+          <span class="btn-particle p1" aria-hidden="true">&#9829;</span>
+          <span class="btn-particle p2" aria-hidden="true">&#10022;</span>
+        </button>
+        <button type="button" class="btn btn-no" id="no-btn">hmm&hellip; NO</button>
+        <span class="tease-msg" id="tease-msg" aria-hidden="true">nice try &#128064;</span>
+      </div>
+
+      <p class="status-msg" id="status-msg" role="status" aria-live="polite"></p>
+
+      <p class="signature">
+        Wannisa Wutirak
+        <span class="signature-thai" lang="th">&#3623;&#3619;&#3619;&#3603;&#3636;&#3625;&#3634; &#3623;&#3640;&#3600;&#3636;&#3619;&#3633;&#3585;&#3625;&#3660;</span>
+      </p>
+    </section>
+
+    <!-- Screen 2: YES success -->
+    <section class="scene success-scene hidden" id="success-screen" aria-labelledby="success-heading">
+      <div class="success-hearts" aria-hidden="true">
+        <span class="heart">&#9825;</span>
+        <span class="heart">&#9825;</span>
+        <span class="heart">&#9825;</span>
+      </div>
+
+      <p class="whisper reveal" style="--delay:100ms">I knew it. <span aria-hidden="true">&#10084;&#65039;</span></p>
+      <h1 class="question" id="success-heading">
+        <span class="reveal" style="--delay:450ms">You're officially going on a date with me.</span>
+      </h1>
+      <p class="whisper reveal" style="--delay:850ms">Now&hellip;</p>
+      <p class="name-line small-name reveal" style="--delay:1100ms">Where are we going?</p>
+      <p class="whisper small reveal" style="--delay:1400ms">I'm already looking forward to it.</p>
+
+      <button type="button" class="btn btn-secondary reveal" id="curious-btn" style="--delay:1700ms">
+        Okay, now I'm curious <span aria-hidden="true">&#128064;</span>
+      </button>
+
+      <div class="date-ideas hidden" id="date-ideas">
+        <p class="whisper small">Where should our first date be?</p>
+        <div class="date-options" id="date-options">
+          <button type="button" class="chip" data-choice="COFFEE">Coffee &#9749;</button>
+          <button type="button" class="chip" data-choice="LATE_NIGHT_FOOD">Late-night food &#127772;</button>
+          <button type="button" class="chip" data-choice="MOVIE">Movie &#127909;</button>
+          <button type="button" class="chip" data-choice="SOMEWHERE_NEW">Somewhere neither of us has been <span aria-hidden="true">&#10084;&#65039;</span></button>
+        </div>
+        <p class="status-msg" id="idea-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="final-date hidden" id="final-date">
+        <p class="whisper reveal" style="--delay:100ms" id="selected-date-label"></p>
+        <p class="whisper reveal" style="--delay:350ms">See you on</p>
+        <p class="date-centerpiece reveal" style="--delay:600ms">21 November <span aria-hidden="true">&#10084;&#65039;</span></p>
+      </div>
+
+      <button type="button" class="back-link" id="back-btn-success">&larr; Answer again</button>
+    </section>
+
+    <!-- Screen 3: Rejection -->
+    <section class="scene rejected-scene hidden" id="rejected-screen" aria-labelledby="rejected-heading">
+      <h1 class="question" id="rejected-heading">
+        <span class="reveal" style="--delay:100ms">Okay, Wannisa&hellip; &#129394;</span>
+      </h1>
+      <p class="whisper reveal" style="--delay:450ms">I'll respect your answer.</p>
+      <button type="button" class="back-link" id="back-btn-rejected">&larr; Answer again</button>
+    </section>
+
+  </main>
+
+  <!-- Modal: second NO attempt confirmation, glass-style floating card -->
+  <div class="modal-overlay hidden" id="modal-overlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading" id="modal">
+      <p class="modal-whisper">Wait&hellip;</p>
+      <h2 id="modal-heading">Wannisa, are you really going to reject me? <span aria-hidden="true">&#129402;</span></h2>
+      <p class="modal-sub">Just making sure.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-modal-no" id="modal-no-btn">Nope <span aria-hidden="true">&#10084;&#65039;</span></button>
+        <button type="button" class="btn btn-modal-yes" id="modal-yes-btn">Yes&hellip;</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
